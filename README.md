@@ -33,7 +33,7 @@ Each sample is placeholder copy and must be replaced with verified claims. The b
 | Target | Status |
 |---|---|
 | Agent Skills format | Metadata validated locally |
-| skills CLI | Public install awaits batch release |
+| skills CLI | Public Skills CLI install tested for Codex file placement; runtime behavior inside a live agent was not tested. |
 | Codex / Claude Code / Cursor / Copilot / Gemini CLI | Portable skill instructions; individual runtime tests not run |
 | Local rendering | Pillow + FFmpeg integration test generates and ffprobe-inspects an MP4 |
 | Browser preview | Canvas JavaScript syntax validated; MediaRecorder behavior not yet tested across browsers |
