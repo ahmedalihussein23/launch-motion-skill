@@ -18,7 +18,7 @@ python3 scripts/launch_motion.py validate examples/vertical-launch.json
 python3 scripts/launch_motion.py render examples/vertical-launch.json --output /tmp/launch-preview.mp4 --quality proof
 ```
 
-The renderer currently builds text-led cards only. It does not import a screen recording, voice, music, or product images. Use `--quality final` after inspecting a proof render.
+The renderer currently builds text-led cards only. It does not import a screen recording, voice, music, or product images. A manifest is limited to 30 scenes, 30 seconds, and 1,800 frames to bound proof-render work. Use `--quality final` after inspecting a proof render.
 
 ## Three use cases
 
@@ -33,7 +33,7 @@ Each sample is placeholder copy and must be replaced with verified claims. The b
 | Target | Status |
 |---|---|
 | Agent Skills format | Metadata validated locally |
-| skills CLI | Public Skills CLI install tested for Codex file placement; runtime behavior inside a live agent was not tested. |
+| skills CLI | Public install awaits batch release |
 | Codex / Claude Code / Cursor / Copilot / Gemini CLI | Portable skill instructions; individual runtime tests not run |
 | Local rendering | Pillow + FFmpeg integration test generates and ffprobe-inspects an MP4 |
 | Browser preview | Canvas JavaScript syntax validated; MediaRecorder behavior not yet tested across browsers |
