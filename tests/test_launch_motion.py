@@ -11,6 +11,11 @@ class LaunchMotionTests(unittest.TestCase):
   with self.assertRaises(ValueError):launch_motion.validate(d)
   d=json.loads((ROOT/"examples/vertical-launch.json").read_text());d["scenes"][0]["accent"]="#GGGGGG"
   with self.assertRaises(ValueError):launch_motion.validate(d)
+ def test_rejects_excessive_total_duration_and_scene_count(self):
+  data={"fps":24,"scenes":[{"title":f"Scene {i}","caption":"A short caption","duration":10} for i in range(4)]}
+  with self.assertRaisesRegex(ValueError,"30 seconds"):launch_motion.validate(data)
+  data={"scenes":[{"title":f"Scene {i}","caption":"Short"} for i in range(31)]}
+  with self.assertRaisesRegex(ValueError,"30 scenes"):launch_motion.validate(data)
  def test_cli_validate(self):
   r=subprocess.run([sys.executable,str(ROOT/"scripts/launch_motion.py"),"validate",str(ROOT/"examples/square-social.json")],capture_output=True,text=True)
   self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn("720x720",r.stdout)
