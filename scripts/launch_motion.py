@@ -13,6 +13,7 @@ HEX=set("0123456789abcdefABCDEF")
 
 def validate(data:dict)->None:
     if not isinstance(data,dict) or not isinstance(data.get("scenes"),list) or not data["scenes"]:raise ValueError("manifest requires a non-empty scenes array")
+    if len(data["scenes"]) > 30:raise ValueError("manifest may contain at most 30 scenes")
     width,height=data.get("width",720),data.get("height",1280);fps=data.get("fps",24)
     if any(not isinstance(x,int) or isinstance(x,bool) for x in (width,height,fps)):raise ValueError("width, height, and fps must be integers")
     if not (320<=width<=1920 and 320<=height<=1920 and width%2==0 and height%2==0):raise ValueError("dimensions must be even integers between 320 and 1920")
@@ -23,6 +24,10 @@ def validate(data:dict)->None:
         if not isinstance(duration,(int,float)) or isinstance(duration,bool) or not .5<=duration<=10:raise ValueError(f"scene {i+1} duration must be 0.5–10 seconds")
         color=s.get("accent","#80E1C4")
         if not isinstance(color,str) or len(color)!=7 or not color.startswith("#") or any(c not in HEX for c in color[1:]):raise ValueError(f"scene {i+1} accent must be #RRGGBB")
+    total_duration=sum(float(scene.get("duration",2.5)) for scene in data["scenes"])
+    total_frames=sum(max(1,round(float(scene.get("duration",2.5))*fps)) for scene in data["scenes"])
+    if total_duration > 30:raise ValueError("total video duration must not exceed 30 seconds")
+    if total_frames > 1800:raise ValueError("render may not exceed 1,800 frames")
 
 
 def wrap(draw,text,font,max_width):
